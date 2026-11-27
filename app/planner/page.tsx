@@ -13,6 +13,8 @@ import { KEYS, loadJSON, saveJSON, Prefs, defaultPrefs, SavedRoute } from "@/lib
 import { PRICE_SOURCES, PRICE_UPDATED, costsFor } from "@/data/cityCosts";
 
 const INTERESTS: Interest[] = ["history", "nature", "fun", "food", "art"];
+// На статическом хостинге (GitHub Pages) серверного ИИ нет
+const AI_ENABLED = process.env.NEXT_PUBLIC_NO_AI !== "true";
 
 const SPLIT_COLOR: Record<SplitKey, string> = {
   stay: "bg-forest",
@@ -183,7 +185,7 @@ export default function PlannerPage() {
 
     let cat: Place[] | undefined = placesByCity[input.city];
     let catalogSource: Plan["catalogSource"] = "verified";
-    if (!cat) {
+    if (!cat && AI_ENABLED) {
       try {
         const r = await fetch("/api/planner", {
           method: "POST", headers: { "Content-Type": "application/json" },
@@ -194,13 +196,15 @@ export default function PlannerPage() {
           if (clean.length >= 5) { cat = clean; catalogSource = "ai"; }
         }
       } catch {}
-      if (!cat) { cat = genericPlaces(input.city); catalogSource = "generic"; }
     }
+    if (!cat) { cat = genericPlaces(input.city); catalogSource = "generic"; }
 
     const activitiesLimit = Math.round((input.budget * input.split.activities) / 100);
     let ai: any = null;
     let note = "";
-    try {
+    if (!AI_ENABLED) {
+      note = "Демо-версия на GitHub Pages: ИИ-помощник здесь отключён, поэтому маршрут собран алгоритмом AYLAN по рейтингу, цене, интересам и лимитам.";
+    } else try {
       const r = await fetch("/api/planner", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -87,6 +87,7 @@ export default function Home() {
     setCatalogVerified(!!verified);
     const days = nights + 1;
     try {
+      if (process.env.NEXT_PUBLIC_NO_AI === "true") throw new Error("static demo");
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
