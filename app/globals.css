@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/*
+  Дизайн-система AYLAN v3 (по мотивам Polarsteps, Mindtrip, Wanderlog):
+  тёмные «чернила» + светлый фон + небесно-голубой акцент (цвет флага), солнце и коралл.
+  Имена токенов сохранены — все страницы перекрашиваются автоматически.
+*/
+@theme {
+  --color-cream: #f4f2ee;       /* фон страницы */
+  --color-paper: #ffffff;       /* карточки */
+  --color-sand: #e8e4dc;        /* границы, заливки */
+  --color-sand-dark: #d2ccc0;
+  --color-ink: #0b1220;         /* текст */
+  --color-muted: #5b6372;
+  --color-sage: #8fd8e6;
+  --color-sage-light: #e2f5f9;  /* светлая заливка акцента */
+  --color-moss: #0093b4;        /* акцент: небо флага */
+  --color-forest: #0b1220;      /* основная кнопка / заголовки */
+  --color-forest-dark: #000000;
+  --color-clay: #f2552c;        /* коралл: предупреждения, выделения */
+  --color-clay-light: #ffe6dd;
+  --color-ochre: #f5a524;       /* солнце, звёзды */
+  --color-night: #0b1220;
+  --color-night-2: #121b2e;
+}
+
+@theme inline {
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-serif: var(--font-display), system-ui, sans-serif;
+}
+
+/* Заголовки: широкий гротеск Unbounded */
+.font-serif {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="range"] {
+  accent-color: var(--color-moss);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media print {
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .print-card {
+    break-inside: avoid;
+    border-color: #ccc !important;
+  }
+}
